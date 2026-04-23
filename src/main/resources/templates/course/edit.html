@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main-layout}">
+<head>
+    <title>Chỉnh sửa khóa học</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2 th:if="${course != null}" th:text="'Chỉnh sửa: ' + ${course.name}"></h2>
+
+    <form th:if="${course != null}" th:action="@{/course/edit/{code}(code=${course.code})}" th:object="${course}" method="post" style="max-width: 500px;">
+        <!-- Mã khóa học ẩn -->
+        <input type="hidden" th:field="*{code}"/>
+
+        <div style="margin-bottom: 15px;">
+            <label>Tên khóa học:</label><br/>
+            <input type="text" th:field="*{name}" readonly style="width: 100%; background: #eee; padding: 8px;"/>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Học phí mới (VNĐ):</label><br/>
+            <input type="number" th:field="*{price}" required style="width: 100%; padding: 8px;"/>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label>Cấp độ:</label><br/>
+            <input type="text" th:field="*{level}" readonly style="width: 100%; background: #eee; padding: 8px;"/>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <button type="submit" style="padding: 10px 20px; background: #007bff; color: white; border: none; cursor: pointer;">Lưu thay đổi</button>
+            <a th:href="@{/course/list}" style="margin-left: 10px;">Hủy bỏ</a>
+        </div>
+    </form>
+
+    <div th:unless="${course != null}">
+        <p style="color: red;">Không tìm thấy thông tin khóa học!</p>
+        <a th:href="@{/course/list}">Quay lại danh sách</a>
+    </div>
+</div>
+</body>
+</html>

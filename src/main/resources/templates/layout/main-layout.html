@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <title>EDU-PATH</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <h1>EDU-PATH</h1>
+</header>
+
+<nav>
+    <a th:href="@{/course/list}">Danh sách khóa học</a>
+</nav>
+
+<main layout:fragment="content">
+    <!-- Nội dung của các trang con sẽ được chèn vào đây -->
+</main>
+
+<footer>© 2026</footer>
+</body>
+</html>

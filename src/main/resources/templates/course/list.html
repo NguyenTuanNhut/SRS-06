@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main-layout}">
+<head>
+    <title>Danh sách khóa học</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2>Danh sách khóa học</h2>
+
+    <!-- Thông báo thành công/lỗi -->
+    <div th:if="${successMessage}" style="color: green; margin-bottom: 10px;">
+        <p th:text="${successMessage}"></p>
+    </div>
+    <div th:if="${errorMessage}" style="color: red; margin-bottom: 10px;">
+        <p th:text="${errorMessage}"></p>
+    </div>
+
+    <!-- Form Lọc/Tìm kiếm -->
+    <form th:action="@{/course/list}" method="get" style="margin-bottom: 20px; padding: 10px; background: #f4f4f4;">
+        <label>Cấp độ:</label>
+        <select name="level">
+            <option value="ALL" th:selected="${selectedLevel == 'ALL'}">Tất cả</option>
+            <option th:each="lvl : ${levels}" th:value="${lvl}" th:text="${lvl}"
+                    th:selected="${lvl == selectedLevel}"></option>
+        </select>
+
+        <label style="margin-left: 10px;">Giá tối đa:</label>
+        <input type="number" name="maxPrice" th:value="${selectedMaxPrice}" placeholder="Nhập giá..."/>
+
+        <button type="submit">Lọc</button>
+        <a th:href="@{/course/list}" style="margin-left: 10px;">Xóa lọc</a>
+    </form>
+
+    <!-- Bảng danh sách -->
+    <table border="1" width="100%" style="border-collapse: collapse; text-align: left;">
+        <thead>
+        <tr style="background-color: #ddd;">
+            <th style="padding: 8px;">Mã</th>
+            <th style="padding: 8px;">Tên khóa học</th>
+            <th style="padding: 8px;">Cấp độ</th>
+            <th style="padding: 8px;">Học phí</th>
+            <th style="padding: 8px;">Số học viên</th>
+            <th style="padding: 8px;">Thao tác</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${courses}">
+            <td style="padding: 8px;" th:text="${c.code}"></td>
+            <td style="padding: 8px;" th:text="${c.name}"></td>
+            <td style="padding: 8px;" th:text="${c.level}"></td>
+            <td style="padding: 8px;" th:text="${#numbers.formatDecimal(c.price, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></td>
+            <td style="padding: 8px;" th:text="${c.studentCount}"></td>
+            <td style="padding: 8px;">
+                <a th:href="@{/course/detail/{code}(code=${c.code})}">Xem</a> |
+                <a th:href="@{/course/edit/{code}(code=${c.code})}">Sửa</a> |
+
+                <!-- Form Xóa sử dụng POST để an toàn và khớp với Controller -->
+                <form th:action="@{/course/delete/{code}(code=${c.code})}" method="post">
+                    <button type="submit"
+                            style="color: red; border: none; background: none; cursor: pointer;"
+                            onclick="return confirm('Bạn có chắc muốn xóa?')">
+                        Xóa
+                    </button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(courses)}">
+            <td colspan="6" style="text-align: center; padding: 20px;">Không tìm thấy khóa học nào.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
